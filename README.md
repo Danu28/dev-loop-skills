@@ -59,6 +59,81 @@ After that, Codex can invoke the skill as `$dev-loop`.
 Use $dev-loop to scaffold this repository for a controlled plan-execute-debug workflow.
 ```
 
+## How To Use
+
+Use `dev-loop` when you want Codex to handle a project in a controlled cycle instead of jumping straight into large code changes.
+
+Typical flow:
+
+1. Start with a repository or create a new one.
+2. Ask Codex to use `$dev-loop`.
+3. Provide the product requirement in plain language.
+4. Let Codex create the plan and task breakdown.
+5. Review the plan.
+6. Continue task by task through execution and debugging.
+
+## Real Example
+
+Example project built with this approach:
+
+- GitHub project: [Snap-Canvas](https://github.com/Danu28/Snap-Canvas)
+
+Example prompt:
+
+```text
+/Dev Loop:
+I want you to develop a chrome extension. Which will take full page screenshot of that current page.
+
+Screenshot Capture
+Capture:
+Full page
+Visible area
+Selected area
+
+Allow annotation:
+Draw (rectangle, arrow, text)
+Highlight areas
+```
+
+## What Happens After This Prompt
+
+With `dev-loop`, Codex should generally follow this sequence:
+
+1. Read the requirement and write project context into `.devloop/context.md`.
+2. Create a task plan in `.devloop/tasks.json`.
+3. Wait for confirmation before implementation.
+4. Execute one task at a time.
+5. Update progress in `.devloop/state.json`.
+6. Switch into debug flow if a task fails.
+7. Report status clearly whenever asked.
+
+## Recommended Prompt Style
+
+The skill works best when the prompt includes:
+
+- What you want to build
+- The platform or framework
+- Core features
+- Constraints or design preferences
+- Any must-have edge cases
+
+Template:
+
+```text
+Use $dev-loop for this project.
+
+Build: <what you want>
+Platform: <web app / chrome extension / api / mobile app>
+Core features:
+- Feature 1
+- Feature 2
+- Feature 3
+
+Constraints:
+- Constraint 1
+- Constraint 2
+```
+
 ## Using The Template
 
 The skill ships with a reusable project template under `dev-loop/assets/template/`.
